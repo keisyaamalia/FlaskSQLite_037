@@ -55,3 +55,16 @@ def edit(id):
         return redirect(url_for('index'))
 
     conn.close()
+    return render_template('edit.html', book=book)
+
+@app.route('/delete/<int:id>')
+def delete(id):
+    conn = connectdb()
+    conn.execute("DELETE FROM books WHERE id = ?", (id,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for('index'))
+
+if __name__ == '__main__':
+    init_db()
+    app.run(host='0.0.0.0', port=6001, debug=True)
